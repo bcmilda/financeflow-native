@@ -31,7 +31,9 @@ npm run vse        # kontrola překladů + text natvrdo + typy + testy + build (
 npm run dev        # appka v prohlížeči na http://localhost:5173
 ```
 
-APK pro Android sestaví GitHub Actions při každém push do `main`. Stažení do telefonu (bez přihlášení): **[Releases → Průběžná verze → financeflow-nativni.apk](https://github.com/bcmilda/financeflow-native/releases/tag/prubezne)**. Instalace: otevřít stažený soubor a povolit instalaci z prohlížeče. Je to ladicí verze, podepsaná klíčem z repa.
+APK pro Android sestaví GitHub Actions při každém push do `main`: **[Releases → Průběžná verze](https://github.com/bcmilda/financeflow-native/releases/tag/prubezne)** (ladicí verze, podepsaná klíčem z repa, na ploše „FF Native“).
+- `ff-native-zakladni.apk` – bez čtení oznámení z banky; stáhnout v telefonu, otevřít, povolit instalaci z prohlížeče.
+- `ff-native-plna.apk` – se čtením oznámení; Google Play Protect ji z prohlížeče nepustí (N-115) → přes Google Play (interní testování) nebo `adb install ff-native-plna.apk` z počítače.
 
 ## Dokumentace
 

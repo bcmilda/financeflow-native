@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Základní verze: bez služby pro čtení oznámení (žádné citlivé oprávnění),
+     aby ji Play Protect pustil při instalaci stažením z prohlížeče. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <service android:name="cz.financeflow.nativni.BankovniNotifikaceService" tools:node="remove" />
+    </application>
+</manifest>

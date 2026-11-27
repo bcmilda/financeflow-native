@@ -52,7 +52,8 @@
     "rozpoznat": "Rozpoznať",
     "vysledekPlatba": "{typ, select, income {Príjem} other {Výdavok}} {castka} · {nazev}",
     "vysledekIgnorovat": "Nie je to vykonaná platba, nezapíše sa.",
-    "vysledekNic": "Toto upozornenie neviem rozpoznať."
+    "vysledekNic": "Toto upozornenie neviem rozpoznať.",
+    "stavZakladniVerze": "Táto verzia aplikácie upozornenia z banky nečíta (základná verzia). Na čítanie upozornení nainštaluj plnú verziu cez Google Play. Rozpoznanie textu si môžeš vyskúšať nižšie."
   },
   "notifikace": {
     "titulek": "Platby z upozornení banky",

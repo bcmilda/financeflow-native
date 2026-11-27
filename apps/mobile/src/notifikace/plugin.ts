@@ -11,6 +11,8 @@ export interface ZachycenaNotifikace {
 
 export interface StavCteni {
   android: boolean;
+  /** Tahle verze appky umí číst oznámení (základní verze ne). Chybí = starší nativní kód → ano. */
+  podporovano?: boolean;
   /** Uživatel povolil „Přístup k oznámením“. */
   pristup: boolean;
   /** Appka je vyjmutá z úspory baterie. */
@@ -37,7 +39,7 @@ export interface BankovniNotifikacePlugin {
 
 /** Prohlížeč / iPhone: nativní modul není, appka ukáže vyzkoušení textu. */
 const bezNativu: BankovniNotifikacePlugin = {
-  stav: async () => ({ android: false, pristup: false, baterie: false }),
+  stav: async () => ({ android: false, podporovano: false, pristup: false, baterie: false }),
   otevritPristup: async () => {},
   otevritBaterii: async () => {},
   nastavitBanky: async () => {},

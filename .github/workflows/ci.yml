@@ -58,11 +58,11 @@ jobs:
         working-directory: apps/mobile/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assemblePlnaDebug assembleZakladniDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: financeflow-nativni-debug-apk
-          path: apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          path: apps/mobile/android/app/build/outputs/apk/*/debug/*.apk
           retention-days: 30
       # APK ke stažení přímo do telefonu (bez přihlášení a bez zipu):
       # github.com/bcmilda/financeflow-native/releases/tag/prubezne
@@ -71,9 +71,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk financeflow-nativni.apk
+          cp apps/mobile/android/app/build/outputs/apk/zakladni/debug/app-zakladni-debug.apk ff-native-zakladni.apk
+          cp apps/mobile/android/app/build/outputs/apk/plna/debug/app-plna-debug.apk ff-native-plna.apk
           VERZE=$(node -p "require('./apps/mobile/package.json').version")
-          POPIS="Průběžná ladicí verze n${VERZE} (commit ${GITHUB_SHA::7}). Instalace: stáhnout financeflow-nativni.apk v telefonu a otevřít (povolit instalaci z prohlížeče)."
+          POPIS="Průběžná ladicí verze n${VERZE} (commit ${GITHUB_SHA::7}).
+
+          • ff-native-zakladni.apk – bez čtení oznámení z banky. Stáhnout v telefonu a otevřít (povolit instalaci z prohlížeče).
+          • ff-native-plna.apk – se čtením oznámení. Google Play Protect ji při instalaci z prohlížeče blokuje (ochrana proti podvodům u aplikací s přístupem k oznámením) – instalace přes Google Play (interní testování) nebo z počítače (adb install)."
           gh release view prubezne >/dev/null 2>&1 || gh release create prubezne --prerelease --title "Průběžná verze (ladicí)" --notes "$POPIS"
           gh release edit prubezne --title "Průběžná verze n${VERZE} (ladicí)" --notes "$POPIS"
-          gh release upload prubezne financeflow-nativni.apk --clobber
+          gh release delete-asset prubezne financeflow-nativni.apk --yes 2>/dev/null || true
+          gh release upload prubezne ff-native-zakladni.apk ff-native-plna.apk --clobber

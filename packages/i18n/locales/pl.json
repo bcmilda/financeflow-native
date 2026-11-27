@@ -52,7 +52,8 @@
     "rozpoznat": "Rozpoznaj",
     "vysledekPlatba": "{typ, select, income {Przychód} other {Wydatek}} {castka} · {nazev}",
     "vysledekIgnorovat": "To nie jest zrealizowana płatność, nie zostanie zapisana.",
-    "vysledekNic": "Nie potrafię rozpoznać tego powiadomienia."
+    "vysledekNic": "Nie potrafię rozpoznać tego powiadomienia.",
+    "stavZakladniVerze": "Ta wersja aplikacji nie odczytuje powiadomień z banku (wersja podstawowa). Aby odczytywać powiadomienia, zainstaluj pełną wersję z Google Play. Rozpoznawanie tekstu możesz wypróbować poniżej."
   },
   "notifikace": {
     "titulek": "Płatności z powiadomień banku",

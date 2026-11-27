@@ -30,13 +30,14 @@ export function ZBanky({ uid, onNastavit }: { uid: string; onNastavit: () => voi
     return () => { posluchaci.forEach(p => void p.then(h => h.remove())); };
   }, [obnovit]);
 
-  const zapnuto = stav?.android && stav.pristup;
+  const umi = !!stav?.android && stav.podporovano !== false;
+  const zapnuto = umi && stav?.pristup;
 
   return (
     <div className="sloupec">
       <section className={`karta stav ${zapnuto ? 'zapnuto' : ''}`}>
-        <p>{!stav ? t('app.nacitam') : !stav.android ? t('zBanky.stavNeniAndroid') : zapnuto ? t('zBanky.stavZapnuto') : t('zBanky.stavVypnuto')}</p>
-        {stav?.android && <button onClick={onNastavit}>{t('zBanky.nastavit')}</button>}
+        <p>{!stav ? t('app.nacitam') : !stav.android ? t('zBanky.stavNeniAndroid') : !umi ? t('zBanky.stavZakladniVerze') : zapnuto ? t('zBanky.stavZapnuto') : t('zBanky.stavVypnuto')}</p>
+        {umi && <button onClick={onNastavit}>{t('zBanky.nastavit')}</button>}
       </section>
 
       <section className="karta">

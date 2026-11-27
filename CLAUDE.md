@@ -49,7 +49,7 @@ Shrnutí v `doc/SESSION-N2.md`, další kroky v `doc/PLAN-SESSION-N3.md`. Repo s
 ## Repo a CI (od 26. 10. 2026)
 
 - Repo `bcmilda/financeflow-native`, větev `main`. Push ze session funguje (Claude GitHub App má přístup).
-- Každý push do `main`: kontroly + testy (kontraktní test s webem povinný) + Android build. APK v Releases `prubezne`: https://github.com/bcmilda/financeflow-native/releases/tag/prubezne
+- Každý push do `main`: kontroly + testy (kontraktní test s webem povinný) + Android build dvou verzí (`zakladni` bez čtení oznámení, `plna` s ním – N-115). APK v Releases `prubezne`: https://github.com/bcmilda/financeflow-native/releases/tag/prubezne
 - Logy a artefakty GitHub Actions odsud stáhnout nejde (proxy) – stav kroků přes `gh api repos/bcmilda/financeflow-native/actions/jobs/<id>`.
 - Zip archivy (`financeflow-native-n0.x.zip`) už nejsou potřeba.
 

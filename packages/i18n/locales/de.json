@@ -52,7 +52,8 @@
     "rozpoznat": "Erkennen",
     "vysledekPlatba": "{typ, select, income {Einnahme} other {Ausgabe}} {castka} · {nazev}",
     "vysledekIgnorovat": "Das ist keine ausgeführte Zahlung, sie wird nicht gespeichert.",
-    "vysledekNic": "Diese Benachrichtigung kann ich nicht erkennen."
+    "vysledekNic": "Diese Benachrichtigung kann ich nicht erkennen.",
+    "stavZakladniVerze": "Diese App-Version liest keine Bankbenachrichtigungen (Basisversion). Zum Lesen von Benachrichtigungen installiere die Vollversion über Google Play. Die Texterkennung kannst du unten ausprobieren."
   },
   "notifikace": {
     "titulek": "Zahlungen aus Bankbenachrichtigungen",

@@ -5,7 +5,8 @@ const config: CapacitorConfig = {
   // aby mohly běžet vedle sebe. Až nativní appka web nahradí, rozhodne se, jestli
   // převezme cz.financeflow.app (aktualizace stejné appky v Play).
   appId: 'cz.financeflow.nativni',
-  appName: 'FinanceFlow',
+  // Název na ploše telefonu – jiný než webová appka „FinanceFlow“, aby se nepletly.
+  appName: 'FF Native',
   webDir: 'dist',
   plugins: {
     // Přihlášení přes Google (Credential Manager). Ostatní poskytovatele nebalit.

@@ -27,6 +27,20 @@ android {
             keyPassword 'android'
         }
     }
+    // Dvě verze appky:
+    //  plna     – čte oznámení bank (služba NotificationListenerService). Play Protect ji
+    //             při instalaci z prohlížeče blokuje (ochrana proti podvodům) → instalace
+    //             přes Google Play (interní testování) nebo z počítače (ADB).
+    //  zakladni – bez čtení oznámení, jde nainstalovat stažením z prohlížeče.
+    flavorDimensions = ["verze"]
+    productFlavors {
+        plna {
+            dimension "verze"
+        }
+        zakladni {
+            dimension "verze"
+        }
+    }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug

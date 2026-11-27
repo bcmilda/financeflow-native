@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import {
-  kontext, mesicniSplatky, prijmy, skutecnost, transakceMesice, vydaje, vytvorPresun, zaplacenoNaDluh, zustatekCelkem, zustatekPenezenky,
+  kontext, mesicniSplatka, mesicniSplatky, prijmy, skutecnost, transakceMesice, vydaje, vytvorPresun, zaplacenoNaDluh, zustatekCelkem, zustatekPenezenky,
   type DataUzivatele,
 } from '../src';
 import ukazka from './fixtures/data-ukazka.json';
@@ -50,10 +50,14 @@ describe.skipIf(!maWeb)('kontrakt s webem (financeflow v11.x)', () => {
   const premium = maWeb ? readFileSync(join(WEB, 'js/premium.js'), 'utf8') : '';
   const debts = maWeb ? readFileSync(join(WEB, 'js/debts.js'), 'utf8') : '';
   const kod = [
-    ...['getTx', 'isTransferTx', 'txCZK', 'incSum', 'expSum', 'getActual', 'computeBank', 'computeMonthlyDebtPayments'].map(j => vyrizni(helpers, j)),
+    ...['getTx', 'isTransferTx', 'txCZK', 'incSum', 'expSum', 'getActual', 'computeBank'].map(j => vyrizni(helpers, j)),
+    // v12.31: splátka jedné půjčky je samostatná funkce, computeMonthlyDebtPayments ji sčítá.
+    ...(helpers.includes('function debtMesicniSplatka') ? [vyrizni(helpers, 'debtMesicniSplatka')] : []),
+    vyrizni(helpers, 'computeMonthlyDebtPayments'),
     vyrizni(debts, 'computeDebtPaid'),
     ...['findWallet', '_txVytvorenoMs', '_walletTxPoStavu', '_walletTxZnak', 'computeWalletBalance'].map(j => vyrizni(premium, j)),
-    'globalThis.web = { getTx, incSum, expSum, getActual, computeBank, computeWalletBalance, computeMonthlyDebtPayments, computeDebtPaid };',
+    'globalThis.web = { getTx, incSum, expSum, getActual, computeBank, computeWalletBalance, computeMonthlyDebtPayments, computeDebtPaid,',
+    "  debtMesicniSplatka: typeof debtMesicniSplatka === 'function' ? debtMesicniSplatka : null };",
   ].join('\n');
 
   const webData = JSON.parse(JSON.stringify(ukazka));
@@ -70,6 +74,7 @@ describe.skipIf(!maWeb)('kontrakt s webem (financeflow v11.x)', () => {
     getActual: (c: string, s: null, m: number, y: number, d: unknown, typ?: string) => number;
     computeBank: (d: unknown) => number; computeWalletBalance: (w: string, d: unknown) => number;
     computeMonthlyDebtPayments: (d: unknown) => number;
+    debtMesicniSplatka: ((dluh: unknown, mesic: string) => number) | null;
     computeDebtPaid: (dluh: unknown, d: unknown) => { paidSum: number; count: number };
   };
   const k = kontext(D);
@@ -104,6 +109,13 @@ describe.skipIf(!maWeb)('kontrakt s webem (financeflow v11.x)', () => {
       const dw = JSON.parse(JSON.stringify(dluhyUkazka));
       expect(mesicniSplatky(dluhyUkazka as unknown as DataUzivatele, rok, mesic)).toBeCloseTo(web.computeMonthlyDebtPayments(dw), 9);
     } finally { S.curMonth = puvodni.m; S.curYear = puvodni.y; }
+  });
+
+  it.each(['2026-09', '2026-10', '2026-12'])('splátka každé půjčky zvlášť v %s (debtMesicniSplatka)', mesic => {
+    if (!web.debtMesicniSplatka) return;   // starší web tuhle funkci nemá
+    for (const d of (dluhyUkazka as unknown as DataUzivatele).debts!) {
+      expect(mesicniSplatka(d, mesic)).toBeCloseTo(web.debtMesicniSplatka(JSON.parse(JSON.stringify(d)), mesic), 9);
+    }
   });
 
   it.each(['d1', 'd2', 'd3', 'd4'])('zaplaceno na půjčku %s (computeDebtPaid)', id => {

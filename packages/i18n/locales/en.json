@@ -52,7 +52,8 @@
     "rozpoznat": "Recognise",
     "vysledekPlatba": "{typ, select, income {Income} other {Expense}} {castka} · {nazev}",
     "vysledekIgnorovat": "This is not a completed payment, it won't be saved.",
-    "vysledekNic": "I can't recognise this notification."
+    "vysledekNic": "I can't recognise this notification.",
+    "stavZakladniVerze": "This version of the app doesn't read bank notifications (basic version). To read notifications, install the full version from Google Play. You can try text recognition below."
   },
   "notifikace": {
     "titulek": "Payments from bank notifications",

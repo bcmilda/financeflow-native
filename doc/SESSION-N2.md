@@ -35,3 +35,9 @@ Android build, telefon, Google přihlášení v telefonu, zápis do skutečné d
 - Přístup povolen, projekt nahraný do `bcmilda/financeflow-native` (`main`). **První CI běh prošel celý napoprvé** – kontroly, testy i **Android build** (APK 6,9 MB). Java kód tím poprvé prošel skutečným buildem.
 - CI: APK se zveřejňuje v Releases (`prubezne`) ke stažení přímo do telefonu; kontraktní test v CI je povinný (`KONTRAKT_POVINNY`), nesmí se tiše přeskočit; `setup-java@v5`.
 
+
+## Pokračování 28. 11. 2026 · n0.3.2
+
+- Milan zkusil APK nainstalovat: **Google Play Protect instalaci zablokoval** („Aplikace byla za účelem ochrany zařízení zablokována“) – rozšířená ochrana proti podvodům blokuje aplikace s přístupem k oznámením stažené z prohlížeče.
+- Řešení (N-115): dvě verze APK – `zakladni` (bez čtení oznámení, jde z prohlížeče) a `plna` (přes Google Play / ADB). Název na ploše „FF Native“ (N-114).
+- Web mezitím v12.69. Kontraktní test našel změnu: `computeMonthlyDebtPayments` nově volá `debtMesicniSplatka` (web v12.31, logika stejná). Test rozšířen o porovnání splátky každé půjčky zvlášť.

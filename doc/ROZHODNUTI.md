@@ -68,10 +68,20 @@
 - Pravidlo: stejná banka, typ a částka do 10 minut a jedno z oznámení má méně údajů. Dvě úplná stejná oznámení jsou dvě platby (dvě kávy). Vyladění proti webu: web bere jako duplikát vše se stejnou částkou do 10 minut.
 - Transakce z oznámení má navíc pole `notifCas` a `notifObchodnik`.
 
+## 28. 11. 2026 · instalace na telefon
+
+**N-114 · Název na ploše „FF Native“.** Webová appka (TWA) se na ploše jmenuje FinanceFlow – nativní se nesmí plést (Milan).
+
+**N-115 · Dvě verze APK.** Google Play Protect (rozšířená ochrana proti podvodům) blokuje instalaci staženou z prohlížeče u aplikací, které žádají přístup k oznámením. Proto:
+- `zakladni` – bez služby čtení oznámení (odebraná v manifestu), jde nainstalovat stažením z prohlížeče. Obrazovka Z banky to pozná a vysvětlí.
+- `plna` – se čtením oznámení. Instalace přes Google Play (interní testování) nebo z počítače (`adb install`).
+- Obě mají stejný balíček `cz.financeflow.nativni` – v telefonu je vždy jen jedna.
+
 ## Otevřené
 
 - Zápis na pozadí, když appka neběží. Dnes se oznámení uloží do fronty v telefonu vždy, transakce se zapíše při nejbližším otevření appky (nebo hned, když běží).
 - iPhone: Zkratky + Apple Pay.
+- Plná verze přes Google Play – interní testování (podepsaný AAB z CI, klíč v GitHub Secrets, nová appka `cz.financeflow.nativni` v Play Console). Pro zveřejnění bude potřeba prohlášení o přístupu k oznámením (Play politika).
 - Ověřit balíčky aplikací Air Bank, Raiffeisenbank, UniCredit a mBank (průzkum v appce). U KB+ ověřit `cz.kb.ndb` na skutečném telefonu (web v testu používá `cz.kb.mobilnibanka`, ale to je odhad).
 - Převod na vlastní účet (web v12.06: „Platba 399 Kč z účtu A na účet B“) se dnes zapíše jako výdaj. Web umožní označit ho jako přesun do vlastní peněženky – v nativní appce zatím ne.
 - Doskenování účtenky k platbě z oznámení (`doc/UCTENKY.md`). Kategorie po připojení: z položek účtenky (N-008).

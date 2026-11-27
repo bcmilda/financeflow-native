@@ -45,6 +45,15 @@ public class BankovniNotifikacePlugin extends Plugin {
         Context c = getContext();
         JSObject r = new JSObject();
         r.put("android", true);
+        // Základní verze appky službu pro čtení oznámení nemá (odebraná v manifestu).
+        boolean podporovano;
+        try {
+            c.getPackageManager().getServiceInfo(new ComponentName(c, BankovniNotifikaceService.class), 0);
+            podporovano = true;
+        } catch (Exception e) {
+            podporovano = false;
+        }
+        r.put("podporovano", podporovano);
         r.put("pristup", NotificationManagerCompat.getEnabledListenerPackages(c).contains(c.getPackageName()));
         boolean baterie = true;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
